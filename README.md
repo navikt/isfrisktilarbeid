@@ -25,7 +25,7 @@ Etter denne perioden går man over på APP.
 
 #### Requirements
 
-* JDK 17
+* JDK 25
 
 ### Build
 

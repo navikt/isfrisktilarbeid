@@ -4,6 +4,7 @@ import io.mockk.*
 import kotlinx.coroutines.runBlocking
 import no.nav.syfo.ExternalMockEnvironment
 import no.nav.syfo.UserConstants
+import no.nav.syfo.generator.copyForTest
 import no.nav.syfo.generator.generateVedtak
 import no.nav.syfo.infrastructure.mq.InfotrygdMQSender
 import org.junit.jupiter.api.BeforeEach
@@ -40,7 +41,7 @@ class InfotrygdServiceTest {
     @Test
     fun `sends message to MQ`() {
         runBlocking {
-            val vedtak = generateVedtak().copy(
+            val vedtak = generateVedtak().copyForTest(
                 fom = fixedTime.toLocalDate(),
                 tom = fixedTime.toLocalDate().plusDays(30),
                 createdAt = fixedTime,
@@ -61,7 +62,7 @@ class InfotrygdServiceTest {
     @Test
     fun `sends message to MQ for person in bydel`() {
         runBlocking {
-            val vedtak = generateVedtak().copy(
+            val vedtak = generateVedtak().copyForTest(
                 personident = UserConstants.ARBEIDSTAKER_PERSONIDENT_BYDEL,
                 fom = fixedTime.toLocalDate(),
                 tom = fixedTime.toLocalDate().plusDays(30),
@@ -81,7 +82,7 @@ class InfotrygdServiceTest {
     @Test
     fun `sends message to MQ for person in UTLAND`() {
         runBlocking {
-            val vedtak = generateVedtak().copy(
+            val vedtak = generateVedtak().copyForTest(
                 personident = UserConstants.ARBEIDSTAKER_PERSONIDENT_UTLAND,
                 fom = fixedTime.toLocalDate(),
                 tom = fixedTime.toLocalDate().plusDays(30),
@@ -101,7 +102,7 @@ class InfotrygdServiceTest {
     @Test
     fun `send message to MQ fails for kode 6`() {
         runBlocking {
-            val vedtak = generateVedtak().copy(
+            val vedtak = generateVedtak().copyForTest(
                 personident = UserConstants.ARBEIDSTAKER_PERSONIDENT_GRADERT,
                 fom = fixedTime.toLocalDate(),
                 tom = fixedTime.toLocalDate().plusDays(30),

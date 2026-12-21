@@ -12,10 +12,15 @@ import no.nav.syfo.common.journalforing.dto.JournalpostRequest
 import no.nav.syfo.common.journalforing.dto.JournalpostType
 import no.nav.syfo.common.journalforing.dto.Variantformat
 import no.nav.syfo.domain.DocumentComponent
+import no.nav.syfo.domain.GosysOppgaveId
+import no.nav.syfo.domain.InfotrygdStatus
+import no.nav.syfo.domain.JournalpostId
 import no.nav.syfo.domain.Personident
 import no.nav.syfo.domain.Vedtak
+import no.nav.syfo.domain.VedtakStatus
 import no.nav.syfo.infrastructure.journalforing.BrevkodeType
 import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.util.*
 
 fun generateVedtak(
@@ -44,6 +49,36 @@ fun generateKorrigering(
     document = document,
     fom = fom,
     tom = tom,
+)
+
+fun Vedtak.copyForTest(
+    uuid: UUID = this.uuid,
+    personident: Personident = this.personident,
+    createdAt: OffsetDateTime = this.createdAt,
+    begrunnelse: String = this.begrunnelse,
+    document: List<DocumentComponent> = this.document,
+    fom: LocalDate = this.fom,
+    tom: LocalDate = this.tom,
+    journalpostId: JournalpostId? = this.journalpostId,
+    statusListe: List<VedtakStatus> = this.statusListe,
+    infotrygdStatus: InfotrygdStatus = this.infotrygdStatus,
+    gosysOppgaveId: GosysOppgaveId? = this.gosysOppgaveId,
+    gosysOppgaveAt: OffsetDateTime? = this.gosysOppgaveAt,
+    korrigererVedtakUuid: UUID? = this.korrigererVedtakUuid,
+) = Vedtak.createFromDatabase(
+    uuid = uuid,
+    personident = personident,
+    createdAt = createdAt,
+    begrunnelse = begrunnelse,
+    document = document,
+    fom = fom,
+    tom = tom,
+    journalpostId = journalpostId,
+    gosysOppgaveId = gosysOppgaveId,
+    gosysOppgaveAt = gosysOppgaveAt,
+    vedtakStatus = statusListe,
+    infotrygdStatus = infotrygdStatus,
+    korrigererVedtakUuid = korrigererVedtakUuid,
 )
 
 fun generateJournalpostRequest(
