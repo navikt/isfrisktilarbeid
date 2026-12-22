@@ -1,7 +1,6 @@
 package no.nav.syfo.infrastructure.kafka.identhendelse
 
 import no.nav.syfo.domain.Personident
-import org.apache.avro.generic.GenericData
 import org.apache.avro.generic.GenericRecord
 
 // Basert på https://github.com/navikt/pdl/blob/master/libs/contract-pdl-avro/src/main/avro/no/nav/person/pdl/aktor/AktorV2.avdl
@@ -30,11 +29,15 @@ fun KafkaIdenthendelseDTO.getFolkeregisterIdenter(): Pair<Personident?, List<Per
 }
 
 fun GenericRecord.toKafkaIdenthendelseDTO(): KafkaIdenthendelseDTO {
-    val identifikatorer = (get("identifikatorer") as GenericData.Array<GenericRecord>).map {
+    val records = get("identifikatorer") as? List<*>
+        ?: throw IllegalStateException("Har mottatt identhendelse uten identifikatorer")
+    val identifikatorer = records.map {
+        val record = it as? GenericRecord
+            ?: throw IllegalStateException("Har mottatt ugyldig identifikator")
         Identifikator(
-            idnummer = it.get("idnummer").toString(),
-            gjeldende = it.get("gjeldende").toString().toBoolean(),
-            type = when (it.get("type").toString()) {
+            idnummer = record.get("idnummer").toString(),
+            gjeldende = record.get("gjeldende").toString().toBoolean(),
+            type = when (record.get("type").toString()) {
                 "FOLKEREGISTERIDENT" -> IdentType.FOLKEREGISTERIDENT
                 "AKTORID" -> IdentType.AKTORID
                 "NPID" -> IdentType.NPID

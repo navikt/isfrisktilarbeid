@@ -8,6 +8,7 @@ import kotlinx.coroutines.runBlocking
 import no.nav.syfo.domain.JournalpostId
 import no.nav.syfo.generator.generateKorrigering
 import no.nav.syfo.generator.generateVedtak
+import no.nav.syfo.generator.copyForTest
 import no.nav.syfo.infrastructure.clients.gosysoppgave.GosysOppgaveClient
 import no.nav.syfo.infrastructure.clients.gosysoppgave.OppgaveResponse
 import org.junit.jupiter.api.BeforeEach
@@ -28,7 +29,7 @@ class GosysOppgaveServiceTest {
 
     @Test
     fun `returns OppgaveId on success`() = runBlocking {
-        val vedtak = generateVedtak().copy(journalpostId = JournalpostId("1234567890"))
+        val vedtak = generateVedtak().copyForTest(journalpostId = JournalpostId("1234567890"))
         val expectedOppgaveId = "123456"
         coEvery { gosysOppgaveClientMock.createOppgave(any(), any()) } returns OppgaveResponse(id = expectedOppgaveId)
         val result = gosysOppgaveService.createGosysOppgave(vedtak)
@@ -47,7 +48,7 @@ class GosysOppgaveServiceTest {
 
     @Test
     fun `uses korrigering beskrivelse for korrigering`() = runBlocking {
-        val korrigering = generateKorrigering().copy(journalpostId = JournalpostId("1234567890"))
+        val korrigering = generateKorrigering().copyForTest(journalpostId = JournalpostId("1234567890"))
         coEvery { gosysOppgaveClientMock.createOppgave(any(), any()) } returns OppgaveResponse(id = "123456")
 
         gosysOppgaveService.createGosysOppgave(korrigering).getOrThrow()

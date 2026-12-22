@@ -38,6 +38,6 @@ sealed class PdfModel private constructor(
     )
 
     companion object {
-        private val formatter = DateTimeFormatter.ofPattern("d. MMMM yyyy", Locale("no", "NO"))
+        private val formatter = DateTimeFormatter.ofPattern("d. MMMM yyyy", Locale.of("no", "NO"))
     }
 }

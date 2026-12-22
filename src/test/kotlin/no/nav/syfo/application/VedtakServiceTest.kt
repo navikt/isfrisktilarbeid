@@ -5,6 +5,7 @@ import kotlinx.coroutines.runBlocking
 import no.nav.syfo.ExternalMockEnvironment
 import no.nav.syfo.UserConstants
 import no.nav.syfo.domain.*
+import no.nav.syfo.generator.copyForTest
 import no.nav.syfo.generator.generateDocumentComponent
 import no.nav.syfo.generator.generateKorrigering
 import no.nav.syfo.generator.generateVedtak
@@ -148,7 +149,7 @@ class VedtakServiceTest {
 
         @Test
         fun `journalfoering feiler mot dokarkiv`() {
-            val failingVedtak = generateVedtak().copy(uuid = UserConstants.FAILING_EKSTERN_REFERANSE_UUID)
+            val failingVedtak = generateVedtak().copyForTest(uuid = UserConstants.FAILING_EKSTERN_REFERANSE_UUID)
             vedtakRepository.createVedtak(
                 vedtak = failingVedtak,
                 vedtakPdf = UserConstants.PDF_VEDTAK,
@@ -205,7 +206,7 @@ class VedtakServiceTest {
                 vedtak = vedtak,
                 vedtakPdf = UserConstants.PDF_VEDTAK,
             )
-            vedtakRepository.setJournalpostId(unpublishedVedtakVarsel.copy(journalpostId = journalpostId))
+            vedtakRepository.setJournalpostId(unpublishedVedtakVarsel.copyForTest(journalpostId = journalpostId))
             return unpublishedVedtakVarsel
         }
 
